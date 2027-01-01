@@ -1,7 +1,8 @@
+import { openLink } from '../../lib/links';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Image, Linking, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { Btn, confirm, Group, Hero, IconBadge, Row, Txt } from '../../components/ui';
 import { ScrollView } from 'react-native';
 import { useMe, useStore } from '../../lib/store';
@@ -47,10 +48,10 @@ export default function Guru() {
               title={t('guru.whatsapp')}
               sub={phone ? t('guru.whatsappSub') : t('guru.noNumber')}
               left={<IconBadge name="logo-whatsapp" tone="paid" />}
-              onPress={phone ? () => Linking.openURL(`https://wa.me/91${phone.slice(-10)}?text=${encodeURIComponent(`Namaste Guruji, this is ${me?.name ?? ''}.`)}`).catch(() => {}) : undefined}
+              onPress={phone ? () => openLink(`https://wa.me/91${phone.slice(-10)}?text=${encodeURIComponent(`Namaste Guruji, this is ${me?.name ?? ''}.`)}`).catch(() => {}) : undefined}
             />
             {p.instagram ? (
-              <Row title={t('guru.follow', { h: p.instagram })} sub={`${p.school} on Instagram`} left={<IconBadge name="logo-instagram" tone="expired" />} onPress={() => Linking.openURL(`https://www.instagram.com/${p.instagram}`).catch(() => {})} />
+              <Row title={t('guru.follow', { h: p.instagram })} sub={`${p.school} on Instagram`} left={<IconBadge name="logo-instagram" tone="expired" />} onPress={() => openLink(`https://www.instagram.com/${p.instagram}`).catch(() => {})} />
             ) : null}
             <Row title={t('guru.notices')} sub={t('guru.noticesSub')} left={<IconBadge name="megaphone" />} onPress={() => router.push('/notices')} />
             <Row title={t('guru.ask')} sub={t('guru.askSub')} left={<IconBadge name="sparkles" tone="due" />} onPress={() => router.push('/assistant')} />

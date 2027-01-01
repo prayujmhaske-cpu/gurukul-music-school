@@ -1,7 +1,8 @@
+import { openLink } from '../../lib/links';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Btn, Chips, confirm, Empty, Field, Group, notify, Pill, Row, Screen, Section, Sheet, Txt } from '../../components/ui';
 import { fmtDateLong, fmtTime, rupees, todayISO } from '../../lib/date';
 import { eventCollection, seatsBooked, uid } from '../../lib/logic';
@@ -43,7 +44,7 @@ export default function EventDetail() {
   const payUpi = (amount: number) => {
     if (!state.profile.upi) return notify('Online payment not set up yet', 'Please pay at the venue or ask your Guru for UPI details.');
     const url = `upi://pay?pa=${encodeURIComponent(state.profile.upi)}&pn=${encodeURIComponent(state.profile.name)}&am=${amount}&cu=INR&tn=${encodeURIComponent(e.title + ' entry')}`;
-    Linking.openURL(url).catch(() => notify('No UPI app found', `Pay ${rupees(amount)} to ${state.profile.upi}`));
+    openLink(url).catch(() => notify('No UPI app found', `Pay ${rupees(amount)} to ${state.profile.upi}`));
   };
 
   return (

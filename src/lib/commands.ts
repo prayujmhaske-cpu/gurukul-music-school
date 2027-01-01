@@ -1,7 +1,7 @@
+import { openLink } from './links';
 // Turns a typed or spoken instruction into an app action.
 // Every action that changes data is shown first and only runs after "Do it".
 // Understands English plus common Marathi and Hindi words.
-import { Linking } from 'react-native';
 import { addDays, DAYS_LONG, dayOf, fmtDate, fmtDateLong, fmtTime, rupees, todayISO } from './date';
 import { applyPayment, classesOn, feeStatus, firstName, seatsBooked, uid } from './logic';
 import { payByUpi } from './pay';
@@ -132,7 +132,7 @@ export function parseCommand(state: State, raw: string): Action | null {
           after: (st) => {
             const msg = `Namaste ${firstName(s.name)}, a gentle reminder from ${st.profile.school}: your monthly fee of ${rupees(s.monthlyFee)} is due on ${fmtDate(s.paidUntil)}.${st.profile.upi ? ` UPI: ${st.profile.upi}.` : ''} Thank you!`;
             const num = s.phone.replace(/\D/g, '').slice(-10);
-            Linking.openURL(`https://wa.me/91${num}?text=${encodeURIComponent(msg)}`).catch(() => {});
+            openLink(`https://wa.me/91${num}?text=${encodeURIComponent(msg)}`).catch(() => {});
           },
         };
       }
@@ -259,7 +259,7 @@ export function parseCommand(state: State, raw: string): Action | null {
       after: (st) => {
         const phone = st.profile.phone.replace(/\D/g, '').slice(-10);
         const msg = `Namaste Guruji, this is ${me.name}. I won't be able to attend class on ${fmtDateLong(date)}. Sorry for the inconvenience.`;
-        Linking.openURL(phone ? `https://wa.me/91${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`).catch(() => {});
+        openLink(phone ? `https://wa.me/91${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`).catch(() => {});
       },
     };
   }

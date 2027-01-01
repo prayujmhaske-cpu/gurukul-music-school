@@ -1,7 +1,8 @@
+import { openLink } from '../../lib/links';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SlotEditor } from '../../components/SlotEditor';
 import { Avatar, Btn, Chips, confirm, Empty, Field, Group, Pill, Row, Screen, Section, Sheet, toneColors, Txt } from '../../components/ui';
 import { DAYS_LONG, endTime, fmtDate, fmtTime, rupees, todayISO } from '../../lib/date';
@@ -45,7 +46,7 @@ export default function StudentDetail() {
         ? `Namaste ${firstName(s.name)}, a gentle reminder from ${state.profile.school}: your monthly fee of ${rupees(s.monthlyFee)} was due on ${fmtDate(s.paidUntil)}.${pay} Thank you!`
         : `Namaste ${firstName(s.name)}, a gentle reminder from ${state.profile.school}: your monthly fee of ${rupees(s.monthlyFee)} is due on ${fmtDate(s.paidUntil)}.${pay} Thank you!`;
     const num = s.phone.replace(/\D/g, '');
-    Linking.openURL(`https://wa.me/${num.length === 10 ? '91' + num : num}?text=${encodeURIComponent(msg)}`).catch(() => {});
+    openLink(`https://wa.me/${num.length === 10 ? '91' + num : num}?text=${encodeURIComponent(msg)}`).catch(() => {});
   };
 
   return (
@@ -58,8 +59,8 @@ export default function StudentDetail() {
             {s.guardian ? `  ·  Parent: ${s.guardian}` : ''}
           </Text>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Btn small kind="ghost" icon="call" label="Call" onPress={() => Linking.openURL(`tel:${s.phone}`).catch(() => {})} />
-            <Btn small kind="ghost" icon="logo-whatsapp" label="WhatsApp" onPress={() => Linking.openURL(`https://wa.me/91${s.phone.replace(/\D/g, '').slice(-10)}`).catch(() => {})} />
+            <Btn small kind="ghost" icon="call" label="Call" onPress={() => openLink(`tel:${s.phone}`).catch(() => {})} />
+            <Btn small kind="ghost" icon="logo-whatsapp" label="WhatsApp" onPress={() => openLink(`https://wa.me/91${s.phone.replace(/\D/g, '').slice(-10)}`).catch(() => {})} />
           </View>
         </View>
       </View>

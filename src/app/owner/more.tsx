@@ -1,6 +1,7 @@
+import { openLink } from '../../lib/links';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { TappableLogo } from '../../components/LogoReveal';
 import { Btn, confirm, Group, IconBadge, Row, Screen, Txt } from '../../components/ui';
 import { diffDays, todayISO } from '../../lib/date';
@@ -43,7 +44,7 @@ export default function More() {
       <Group>
         <Row title="See the student app" sub="Preview what your students see" left={<IconBadge name="phone-portrait-outline" tone="neutral" />} onPress={() => router.push('/learner-preview')} />
         {state.profile.instagram ? (
-          <Row title={`@${state.profile.instagram}`} sub="Open your Gurukul's Instagram" left={<IconBadge name="logo-instagram" tone="expired" />} onPress={() => Linking.openURL(`https://www.instagram.com/${state.profile.instagram}`).catch(() => {})} />
+          <Row title={`@${state.profile.instagram}`} sub="Open your Gurukul's Instagram" left={<IconBadge name="logo-instagram" tone="expired" />} onPress={() => openLink(`https://www.instagram.com/${state.profile.instagram}`).catch(() => {})} />
         ) : null}
         <Row title={t('settings')} sub="Language, UPI ID, AI voice, demo data" left={<IconBadge name="settings-outline" tone="neutral" />} onPress={() => router.push('/settings')} />
       </Group>

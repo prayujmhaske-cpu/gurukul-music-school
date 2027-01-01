@@ -1,9 +1,10 @@
+import { DEMO, openLink } from '../lib/links';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Easing, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TappableLogo } from '../components/LogoReveal';
 import { FloatingNotes, MusicStaff, useReduceMotion } from '../components/Music';
@@ -65,7 +66,10 @@ export default function Welcome() {
     tap();
     setRole(r);
     setErr('');
-    setStep('signin');
+    if (!DEMO) return setStep('signin');
+    // The web demo skips sign-in: nobody should type a real number there.
+    if (r === 'owner') enterOwner();
+    else setStep('pick');
   };
   // Demo only: the store build swaps these for real Apple, Google and OTP sign-in.
   const signedIn = () => {
@@ -238,7 +242,7 @@ export default function Welcome() {
               <Choice icon="musical-notes" title={t('welcome.guru')} sub={t('welcome.guruSub')} onPress={() => startSignin('owner')} primary />
               <Choice icon="school" title={t('welcome.student')} sub={t('welcome.studentSub')} onPress={() => startSignin('student')} />
               {state.profile.instagram ? (
-                <Pressable onPress={() => Linking.openURL(`https://www.instagram.com/${state.profile.instagram}`).catch(() => {})} accessibilityRole="link" style={st.insta}>
+                <Pressable onPress={() => openLink(`https://www.instagram.com/${state.profile.instagram}`).catch(() => {})} accessibilityRole="link" style={st.insta}>
                   <Ionicons name="logo-instagram" size={18} color={C.marigold} />
                   <Text style={st.instaText}>@{state.profile.instagram}</Text>
                 </Pressable>

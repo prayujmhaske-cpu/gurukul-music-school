@@ -2,6 +2,8 @@
 
 A mobile app for running an Indian classical music school. One app with two views: the **Guru** runs the school, and **students** follow their classes, fees and practice.
 
+**[Try the live demo](https://prayujmhaske-cpu.github.io/gurukul-demo/)** (made-up students, no sign-in)
+
 Built with React Native (Expo), works on iPhone and Android, in English, Marathi and Hindi.
 
 <p>
@@ -52,6 +54,8 @@ npx expo start
 ```
 
 Scan the QR code with Expo Go (Android) or the Camera app (iPhone). Press `w` to open it in the browser.
+
+**Web demo build:** `EXPO_PUBLIC_DEMO=1 npx expo export --platform web`. It skips sign-in and shows a message instead of calling or messaging the sample numbers.
 
 **Optional live sync:** copy `.env.example` to `.env`, add your own Supabase project URL and anon key, and run `supabase/setup.sql` in the Supabase SQL editor.
 

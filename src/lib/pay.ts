@@ -1,4 +1,4 @@
-import { Linking } from 'react-native';
+import { openLink } from './links';
 import { notify } from '../components/ui';
 import { rupees } from './date';
 
@@ -9,5 +9,5 @@ export function payByUpi(upi: string, payeeName: string, amount: number, note: s
     return;
   }
   const url = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
-  Linking.openURL(url).catch(() => notify('No UPI app found on this device', `Pay ${rupees(amount)} to ${upi}`));
+  openLink(url).catch(() => notify('No UPI app found on this device', `Pay ${rupees(amount)} to ${upi}`));
 }
