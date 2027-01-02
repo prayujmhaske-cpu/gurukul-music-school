@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { GuruCheckinPanel } from '../components/Checkin';
+import { RadarPanel } from '../components/Radar';
 import { Avatar, Btn, Empty, Screen, tap } from '../components/ui';
 import { addDays, endTime, fmtDateLong, fmtTime, todayISO } from '../lib/date';
 import { classesOn } from '../lib/logic';
@@ -55,6 +56,7 @@ export default function Attendance() {
         <Btn small kind="ghost" label="Next day" disabled={date >= today} onPress={() => setDate(addDays(date, 1))} style={{ flexDirection: 'row-reverse' }} icon="chevron-forward" />
       </View>
 
+      <RadarPanel date={date} />
       <GuruCheckinPanel date={date} />
 
       {items.length ? (

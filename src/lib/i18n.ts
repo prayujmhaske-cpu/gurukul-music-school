@@ -1,3 +1,4 @@
+import { DEMO } from './links';
 // Simple translation layer: English, मराठी, हिंदी.
 // The current language is kept here and set by the store before each render.
 export type Lang = 'en' | 'mr' | 'hi';
@@ -69,7 +70,7 @@ const D: Record<string, Entry> = {
   'signin.codeHint': { en: 'Demo: any 6 digits work', mr: 'डेमो: कोणतेही 6 अंक चालतील', hi: 'डेमो: कोई भी 6 अंक चलेंगे' },
   'signin.demo': { en: 'Demo preview. Real Apple, Google and OTP sign-in work in the store version.', mr: 'डेमो. खरे Apple, Google आणि OTP साइन-इन स्टोअर आवृत्तीत चालेल.', hi: 'डेमो. असली Apple, Google और OTP साइन-इन स्टोर वर्ज़न में काम करेगा.' },
   'signin.pick': { en: 'Demo: choose which student you are', mr: 'डेमो: तुम्ही कोणता विद्यार्थी आहात ते निवडा', hi: 'डेमो: चुनें कि आप कौन से विद्यार्थी हैं' },
-  'welcome.demo': { en: 'Demo sign-in. Real accounts with phone OTP come with the online version.', mr: 'डेमो साइन-इन. फोन OTP सह खरी खाती ऑनलाइन आवृत्तीत येतील.', hi: 'डेमो साइन-इन. फ़ोन OTP वाले असली खाते ऑनलाइन संस्करण में आएँगे.' },
+  'welcome.demo': { en: DEMO ? 'Demo with made-up students. Tap either one to look inside, no password needed.' : 'Demo sign-in. Real accounts with phone OTP come with the online version.', mr: 'डेमो साइन-इन. फोन OTP सह खरी खाती ऑनलाइन आवृत्तीत येतील.', hi: 'डेमो साइन-इन. फ़ोन OTP वाले असली खाते ऑनलाइन संस्करण में आएँगे.' },
   'welcome.tapLogo': { en: 'Tap the logo', mr: 'लोगोवर टॅप करा', hi: 'लोगो पर टैप करें' },
 
   // owner home

@@ -22,6 +22,7 @@ Built with React Native (Expo), works on iPhone and Android, in English, Marathi
 - Per-student weekly timings (studio or online), attendance %, riyaz minutes, payment history
 - Day-by-day timetable and quick attendance (Present / Absent / Leave)
 - QR code check-in for attendance
+- Radar attendance (web demo only for now): shows nearby students on a radar and marks them present. The demo uses made-up students; the Bluetooth driver for the installed app is not built yet
 - Events: concerts, baithaks and workshops with sponsors, entry fees, seats and bookings
 - Monthly, staff and parents meetings with agenda
 - Instrument care reminders (tanpura jawari, harmonium tuning, tabla)

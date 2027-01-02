@@ -167,9 +167,8 @@ function CheckinLive({ visible, onClose }: { visible: boolean; onClose: () => vo
                 <Btn label="Close check-in" icon="stop-circle" kind="accent" onPress={() => end(false)} />
                 <Btn
                   label="Close and mark the rest absent"
-                  kind="ghost"
+                  kind="light"
                   onPress={() => confirm('Mark the rest absent?', `${waiting.length} students who have not checked in will be marked Absent.`, () => end(true), 'Mark absent')}
-                  style={{ borderColor: 'rgba(255,255,255,0.3)' }}
                 />
               </>
             ) : (
